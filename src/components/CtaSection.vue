@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="cta" id="cta">
     <div class="container">
       <div class="cta-card" data-animate>
@@ -18,4 +18,3 @@
     </div>
   </section>
 </template>
-

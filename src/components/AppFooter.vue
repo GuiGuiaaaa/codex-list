@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -11,9 +11,9 @@
       <div class="footer-links">
         <div class="footer-col">
           <h4>游戏</h4>
-          <a href="#features" @click.prevent="smoothScroll('#features')">特色</a>
-          <a href="#classes" @click.prevent="smoothScroll('#classes')">职业</a>
-          <a href="#gallery" @click.prevent="smoothScroll('#gallery')">图库</a>
+          <a href="#features" @click.prevent="goTo('#features')">特色</a>
+          <a href="#classes" @click.prevent="goTo('#classes')">职业</a>
+          <a href="#gallery" @click.prevent="goTo('#gallery')">图库</a>
         </div>
         <div class="footer-col">
           <h4>社区</h4>
@@ -33,17 +33,12 @@
 </template>
 
 <script setup>
-function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: "smooth" })
-}
-
-function smoothScroll(href) {
+function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }) }
+function goTo(href) {
   const target = document.querySelector(href)
   if (target) {
-    const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-height"))
-    const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 16
-    window.scrollTo({ top, behavior: "smooth" })
+    const h = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-height"))
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - h - 16, behavior: "smooth" })
   }
 }
 </script>
-
